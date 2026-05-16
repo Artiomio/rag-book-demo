@@ -18,6 +18,7 @@
 - A cleaned text file exists under `data/processed/`.
 - The local FAISS index and chunk metadata exist under `storage/`.
 - CLI and FastAPI both call the shared `rag_demo.pipeline.ask()` function.
+- A Tkinter GUI is available for manual inspection of vector search results.
 - Retrieval-only mode works without an LLM API key.
 - Groq-backed generation is supported through `GROQ_API_KEY`.
 - Tests currently pass.
@@ -26,5 +27,6 @@
 
 - Keep README and notes synchronized as behavior changes.
 - Run a CLI smoke test after rebuilding the index.
+- Use `poetry run python scripts/search_gui.py` for manual search inspection.
 - Start the FastAPI app locally when validating the API surface.
-- Create the initial git commit after review.
+- Commit follow-up changes after review.

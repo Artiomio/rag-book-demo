@@ -11,7 +11,7 @@ This project is intended as a job-application demo for AI Engineer / LLM-RAG rol
 - local embeddings via `sentence-transformers`
 - local vector search
 - shared RAG pipeline
-- CLI and FastAPI entrypoints using the same pipeline
+- CLI, Tkinter GUI, and FastAPI entrypoints using the same retrieval components
 
 ## Architecture
 
@@ -21,8 +21,8 @@ This project is intended as a job-application demo for AI Engineer / LLM-RAG rol
    - normalize and chunk it
    - compute local embeddings
    - persist chunk metadata and vector index under `storage/`
-3. Use `scripts/ask_cli.py` or the FastAPI `/ask` endpoint.
-4. Both interfaces call the same `rag_demo.pipeline.ask()` function.
+3. Use `scripts/ask_cli.py`, `scripts/search_gui.py`, or the FastAPI `/ask` endpoint.
+4. CLI and FastAPI call the same `rag_demo.pipeline.ask()` function; the GUI calls the shared retrieval components directly.
 
 Core RAG logic is kept independent from FastAPI so it can be reused from tests, CLI, and other services.
 
@@ -47,7 +47,8 @@ rag-book-demo/
 ├── scripts/
 │   ├── preprocess_book.py
 │   ├── build_index.py
-│   └── ask_cli.py
+│   ├── ask_cli.py
+│   └── search_gui.py
 ├── src/
 │   └── rag_demo/
 │       ├── __init__.py
@@ -59,6 +60,7 @@ rag-book-demo/
 │       ├── retrieve.py
 │       ├── generate.py
 │       ├── pipeline.py
+│       ├── search_gui.py
 │       └── api.py
 └── tests/
     ├── test_chunking.py
@@ -66,6 +68,7 @@ rag-book-demo/
     ├── test_generate.py
     ├── test_preprocess_book.py
     ├── test_retrieval_smoke.py
+    ├── test_search_gui.py
     └── test_vector_store.py
 ```
 
@@ -76,6 +79,7 @@ poetry install --with dev
 poetry run python scripts/preprocess_book.py
 poetry run python scripts/build_index.py
 poetry run python scripts/ask_cli.py "О чем эта книга?"
+poetry run python scripts/search_gui.py
 poetry run uvicorn rag_demo.api:app --reload
 poetry run pytest
 ```
@@ -88,6 +92,7 @@ poetry run pytest
 - `retrieve.py`: top-k retrieval over stored chunks
 - `generate.py`: answer synthesis from retrieved context, with retrieval-only fallback
 - `pipeline.py`: shared ask flow used by CLI and API
+- `search_gui.py`: Tkinter tool for manual inspection of vector search results
 - `api.py`: thin FastAPI adapter around the pipeline
 
 ## LLM Generation
@@ -103,6 +108,6 @@ To enable Groq-backed generation, copy `.env.example` to `.env.local` and fill i
 Working local RAG demo:
 
 - ingestion and preprocessing scripts are present
-- chunking, embeddings, FAISS storage, retrieval, generation, CLI, and FastAPI are implemented
+- chunking, embeddings, FAISS storage, retrieval, generation, CLI, Tkinter GUI, and FastAPI are implemented
 - a local index exists under `storage/`
 - tests currently pass with `poetry run pytest`
